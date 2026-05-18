@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.py[cod]
+*.pyx.md5
+*.so
+*.egg
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Local data and generated outputs
+data/raw/
+data/processed/
+data/sample/
+*.parquet
+*.csv
+*.log
+
+# Spark and Airflow local state
+derby.log
+metastore_db/
+spark-warehouse/
+airflow.db
+airflow.cfg
+logs/
+
+# Environment files
+.env
+.env.*
+.venv/
+venv/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

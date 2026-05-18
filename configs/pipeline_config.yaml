@@ -1,0 +1,55 @@
+etl:
+  input_path:     "data/raw/train.csv"
+  output_silver:  "data/processed/silver/train_clean"
+  output_sample:  "data/sample/clean_preview.csv"
+  output_gold:    "data/processed/gold"
+
+  spark:
+    app_name:           "nyc_taxi_clean"
+    master:             "local[*]"
+    driver_memory:      "4g"
+    executor_memory:    "4g"
+    shuffle_partitions: 50
+
+  filters:
+    fare_amount:      { min: 2.5,   max: 500.0 }
+    passenger_count:  { min: 1,     max: 6     }
+    nyc_bbox:
+      lon: { min: -74.3, max: -73.6 }
+      lat: { min:  40.5, max:  40.95 }
+    distance_km:      { min: 0.0,   max: 100.0 }
+    fare_per_km:      { min: 0.5,   max: 100.0 }
+
+data_quality:
+  null_rate_threshold: 0.001
+  sample_rows: 10000
+
+ml:
+  model:
+    input_dim:    6
+    hidden_dim:   1024
+    layers:       4
+    total_params: 2107393
+  training:
+    batch_size:    4096
+    learning_rate: 0.001
+    epochs:        5
+
+# 真实实验结果，来自 notebook 运行输出，勿修改
+experiment_results:
+  etl:
+    raw_rows:       55423856
+    after_stage1:   54010932
+    after_stage3:   53448683
+    cleaned_rows:   53163792
+    retention_rate: 0.959
+  ml:
+    subset_raw:   2000000
+    subset_valid: 1957859
+    versions:
+      V1: { rmse: 4.9340, feat_time: 16.18, train_time: 29.47,  eff_per_1m: 228.3 }
+      V2: { rmse: 4.9145, feat_time:  0.02, train_time: 27.74,  eff_per_1m: 138.8 }
+      V3: { rmse: 4.9031, feat_time:  0.01, train_time: 27.58,  eff_per_1m: 137.9 }
+      V4: { rmse: 4.9349, feat_time:  0.01, train_time: 27.79,  eff_per_1m: 139.0 }
+      V5: { rmse: 4.6036, feat_time:  0.07, train_time: 199.70, eff_per_1m: 102.0 }
+      V6: { rmse: 4.6225, feat_time:  0.04, train_time: 29.61,  eff_per_1m: 15.1  }
